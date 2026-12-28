@@ -1,0 +1,8 @@
+# Collected history is personal data
+*.csv
+*.db
+__pycache__/
+build/
+dist/
+*.spec
+*.exe
