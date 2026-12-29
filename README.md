@@ -4,8 +4,6 @@ A small Windows desktop tool for incident response. It collects Chrome or Edge h
 
 It helps answer a common triage question: which sites did this user visit just before the alert?
 
-<!-- Add a screenshot here. Use made-up computer, user and site names. -->
-
 ## How it works
 
 1. Copies the browser's `History` database over the `C$` share to a temporary folder.
