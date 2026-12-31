@@ -5,7 +5,7 @@ A small Windows desktop tool for incident response. It collects Chrome or Edge h
 It helps answer questions that come up when investigating an alert:
 
 - Did someone visit a known malicious or phishing site?
-- Which page led to a suspicious download?
+- Which pages were visited around the time of a suspicious download?
 - What was open in the browser just before the alert?
 
 **This tool is for security investigations, not for spying on people or monitoring them.** It collects one user's history from one computer for a time range you choose. It doesn't run in the background or watch browsing live.
