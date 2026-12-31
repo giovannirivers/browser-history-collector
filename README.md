@@ -20,7 +20,7 @@ It helps answer questions that come up when investigating an alert:
 
 Two details affect whether the results are right:
 
-- **Recent visits.** Browsers keep new activity in a separate `History-wal` file. The tool copies that file too and lets SQLite merge it. If it can't be copied, the log says that recent visits may be missing.
+- **Recent visits.** SQLite databases can keep new activity in a separate `-wal` file. If there is a `History-wal` file, the tool copies it too and lets SQLite merge it. If it can't be copied, the log says that recent visits may be missing.
 - **Time zones.** Chrome and Edge store visit times in UTC, counted from 1601. The tool treats the times you enter as local to **your** computer, converts them for the search, and shows results in the same local time.
 
 ## Requirements
@@ -40,6 +40,7 @@ Enter the computer name, the user's profile folder name, the browser and the tim
 
 - Only the browser's `Default` profile is read. Extra profiles such as `Profile 1` are not.
 - Deleted history and private browsing are not recovered.
+- The end time is exact to the minute, so an end of `23:59` leaves out visits made during that last minute.
 - The database is copied while the browser may be writing to it, so an occasional copy may need to be repeated.
 - This is a triage tool, not a forensic acquisition tool. It does not hash or preserve evidence.
 - Page titles and URLs in the CSV come from websites. Treat them as untrusted when opening the file in a spreadsheet.
@@ -57,13 +58,14 @@ python -m unittest discover tests
 Checked on Windows with this version:
 
 - [x] Collection from Edge while the browser is open
+- [x] Collection from Chrome
 - [x] The results match the browser's own history page
 - [x] CSV export
+- [x] A wrong computer name shows a clear error message
 
-Still to be checked on Windows:
+Not tested yet with this version:
 
-- [ ] Collection from Chrome while the browser is open
-- [ ] Error messages for a wrong computer name and for denied access
+- [ ] The error message when access is denied
 - [ ] Collection from a separate computer over the network
 
 ## Authorized use
