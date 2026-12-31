@@ -2,7 +2,15 @@
 
 A small Windows desktop tool for incident response. It collects Chrome or Edge history from a remote computer for a chosen time range, shows it in a table and exports it to CSV.
 
-It helps answer a common triage question: which sites did this user visit just before the alert?
+It helps answer questions that come up when investigating an alert:
+
+- Did someone visit a known malicious or phishing site?
+- Which page led to a suspicious download?
+- What was open in the browser just before the alert?
+
+**This tool is for security investigations, not for spying on people or monitoring them.** It collects one user's history from one computer for a time range you choose. It doesn't run in the background or watch browsing live.
+
+![Browser History Collector showing Edge history collected from a demo profile](docs/screenshot.png)
 
 ## How it works
 
@@ -38,7 +46,7 @@ Enter the computer name, the user's profile folder name, the browser and the tim
 
 ## Testing status
 
-I tested earlier versions of this tool. This cleaned-up version still needs testing on Windows.
+I tested earlier versions of this tool, and tested this version on a single Windows virtual machine by collecting from `localhost`.
 
 The unit tests use a made-up database to cover recent visits in the `-wal` file, time filtering and input checks:
 
@@ -46,16 +54,21 @@ The unit tests use a made-up database to cover recent visits in the `-wal` file,
 python -m unittest discover tests
 ```
 
-Still to be checked on Windows with this version:
+Checked on Windows with this version:
 
-- [ ] Collection from a test computer with Chrome, and with Edge, while the browser is open
-- [ ] The results match the browser's own history page
+- [x] Collection from Edge while the browser is open
+- [x] The results match the browser's own history page
+- [x] CSV export
+
+Still to be checked on Windows:
+
+- [ ] Collection from Chrome while the browser is open
 - [ ] Error messages for a wrong computer name and for denied access
-- [ ] CSV export
+- [ ] Collection from a separate computer over the network
 
 ## Authorized use
 
-Browsing history is sensitive personal data. Use this only for investigations you are authorized to carry out, and handle the exports under your organization's privacy rules.
+Browsing history is sensitive personal data. Use this only for investigations you are authorized to carry out, collect only the time range you need, and handle the exports under your organization's privacy rules.
 
 ## How this was built
 
